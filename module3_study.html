@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 — Science Technology & Society</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-bright: #f8fafc;
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.8rem 0;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent1);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--text-dim); }
+  nav {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  .nav-btn {
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); border-color: var(--border); background: var(--surface); }
+  .nav-btn.active {
+    color: var(--accent1);
+    border-color: var(--accent1);
+    background: rgba(0,212,255,0.08);
+    box-shadow: var(--glow);
+  }
+
+  /* PANELS */
+  .panel { display: none; padding: 2rem; max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+  .panel.active { display: block; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 70%);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .hero p { color: var(--text-dim); font-size: 1rem; position: relative; }
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .lesson-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-color, var(--accent1));
+  }
+  .lesson-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); border-color: var(--card-color, var(--accent1)); }
+  .lesson-card h3 { font-family: 'Syne', sans-serif; font-size: 0.85rem; color: var(--card-color, var(--accent1)); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .lesson-card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .lesson-card p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+
+  /* REVIEW CONTENT */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    background: rgba(0,212,255,0.1);
+    color: var(--accent1);
+    border: 1px solid rgba(0,212,255,0.3);
+    margin-bottom: 0.5rem;
+  }
+  .content-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .content-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--accent1);
+  }
+  .content-block p { line-height: 1.7; color: var(--text); font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .content-block ul { padding-left: 1.2rem; }
+  .content-block ul li { font-size: 0.88rem; line-height: 1.7; color: var(--text); margin-bottom: 0.3rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .highlight-box {
+    border-left: 3px solid var(--accent3);
+    background: rgba(16,185,129,0.06);
+    padding: 1rem 1.2rem;
+    border-radius: 0 10px 10px 0;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .warning-box {
+    border-left: 3px solid var(--accent4);
+    background: rgba(245,158,11,0.06);
+    padding: 1rem 1.2rem;
+    border-radius: 0 10px 10px 0;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .tag {
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* FLOWCHART */
+  .flowchart-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+  }
+  .flowchart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--accent1);
+  }
+  .flow-container { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 600px; }
+  .flow-row { display: flex; align-items: flex-start; justify-content: center; gap: 0; width: 100%; }
+  .flow-node {
+    background: var(--surface2);
+    border: 2px solid var(--node-color, var(--accent1));
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    min-width: 120px;
+    max-width: 160px;
+    position: relative;
+    box-shadow: 0 0 15px rgba(0,212,255,0.1);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .flow-node:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+  .flow-node.diamond {
+    transform: rotate(45deg);
+    border-radius: 6px;
+    width: 100px; height: 100px;
+    min-width: unset;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.3rem;
+  }
+  .flow-node.diamond span { transform: rotate(-45deg); font-size: 0.7rem; }
+  .flow-node.start-end { border-radius: 50px; background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(124,58,237,0.2)); }
+  .flow-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-dim); font-size: 1.2rem; padding: 0.2rem 0; }
+  .flow-arrow-h { display: flex; align-items: center; color: var(--text-dim); font-size: 1.2rem; padding: 0 0.3rem; }
+  .flow-label { font-size: 0.65rem; color: var(--accent3); font-family: 'Space Mono', monospace; }
+  .flow-branches { display: flex; align-items: flex-start; gap: 1.5rem; width: 100%; justify-content: center; }
+  .flow-branch { display: flex; flex-direction: column; align-items: center; }
+  .flow-line { width: 2px; background: var(--border); min-height: 20px; }
+  .flow-line-h { height: 2px; background: var(--border); min-width: 30px; }
+  .timeline-container { position: relative; padding-left: 2rem; }
+  .timeline-line { position: absolute; left: 0.7rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent1), var(--accent2)); }
+  .timeline-item { position: relative; margin-bottom: 1rem; }
+  .timeline-dot { position: absolute; left: -1.65rem; top: 0.3rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent1); border: 2px solid var(--bg); }
+  .timeline-year { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--accent1); font-weight: 700; }
+  .timeline-event { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
+
+  /* FLASHCARDS */
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .fc-card {
+    height: 180px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .fc-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .fc-front {
+    background: var(--surface);
+    border-top: 3px solid var(--accent2);
+  }
+  .fc-front .fc-q { font-size: 0.75rem; color: var(--accent2); font-family: 'Space Mono', monospace; margin-bottom: 0.5rem; text-transform: uppercase; }
+  .fc-front .fc-term { font-size: 1rem; font-weight: 700; font-family: 'Syne', sans-serif; }
+  .fc-back {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,212,255,0.1));
+    border-top: 3px solid var(--accent1);
+    transform: rotateY(180deg);
+  }
+  .fc-back .fc-def { font-size: 0.82rem; line-height: 1.5; color: var(--text); }
+  .fc-hint { font-size: 0.68rem; color: var(--text-dim); margin-top: 0.5rem; }
+  .fc-controls { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .fc-filter-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    transition: all 0.2s;
+  }
+  .fc-filter-btn.active { background: var(--accent2); color: white; border-color: var(--accent2); }
+
+  /* QUIZ */
+  #quiz-panel .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .score-display {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent3);
+  }
+  .score-display span { font-size: 0.8rem; color: var(--text-dim); display: block; }
+  .progress-bar-wrap { flex: 1; min-width: 200px; }
+  .progress-bar-track { background: var(--surface2); border-radius: 20px; height: 8px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(to right, var(--accent1), var(--accent2)); border-radius: 20px; transition: width 0.4s; }
+  .progress-text { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem; font-family: 'Space Mono', monospace; }
+  .quiz-q-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-q-block.answered-correct { border-color: var(--accent3); background: rgba(16,185,129,0.05); }
+  .quiz-q-block.answered-wrong { border-color: var(--accent5); background: rgba(239,68,68,0.05); }
+  .q-num { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--text-dim); margin-bottom: 0.5rem; }
+  .q-topic { font-size: 0.7rem; color: var(--accent4); font-family: 'Space Mono', monospace; margin-bottom: 0.4rem; text-transform: uppercase; }
+  .q-text { font-size: 0.92rem; font-weight: 500; margin-bottom: 1rem; line-height: 1.5; }
+  .q-options { display: grid; gap: 0.5rem; }
+  .q-opt {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--accent1); background: rgba(0,212,255,0.05); }
+  .q-opt.correct { border-color: var(--accent3); background: rgba(16,185,129,0.15); color: var(--accent3); font-weight: 600; }
+  .q-opt.wrong { border-color: var(--accent5); background: rgba(239,68,68,0.15); color: var(--accent5); }
+  .q-opt:disabled { cursor: not-allowed; opacity: 0.7; }
+  .q-explanation {
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    display: none;
+  }
+  .quiz-controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .btn-primary { background: var(--accent1); color: var(--bg); }
+  .btn-primary:hover { filter: brightness(1.15); box-shadow: var(--glow); }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { background: var(--surface); }
+  .btn-danger { background: var(--accent5); color: white; }
+  .btn-success { background: var(--accent3); color: var(--bg); }
+  .quiz-done-banner {
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(0,212,255,0.1));
+    border: 1px solid var(--accent3);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+  .quiz-done-banner h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; color: var(--accent3); margin-bottom: 0.5rem; }
+  .quiz-done-banner .big-score { font-family: 'Space Mono', monospace; font-size: 3rem; font-weight: 700; color: var(--text-bright); }
+  .quiz-done-banner p { color: var(--text-dim); font-size: 0.9rem; margin-top: 0.5rem; }
+
+  /* GAME */
+  .game-wrap { max-width: 700px; margin: 0 auto; }
+  .game-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(124,58,237,0.05) 0%, transparent 70%); }
+  .game-q { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.5; position: relative; }
+  .game-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; position: relative; }
+  .game-opt {
+    padding: 0.9rem;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .game-opt:hover:not(:disabled) { border-color: var(--accent2); background: rgba(124,58,237,0.1); transform: scale(1.02); }
+  .game-opt.correct { border-color: var(--accent3); background: rgba(16,185,129,0.2); color: var(--accent3); font-weight: 700; }
+  .game-opt.wrong { border-color: var(--accent5); background: rgba(239,68,68,0.2); color: var(--accent5); }
+  .game-opt:disabled { cursor: not-allowed; }
+  .game-stats {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .game-stat {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1.5rem;
+  }
+  .game-stat .val { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 700; }
+  .game-stat .lbl { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+  .game-stat.streak .val { color: var(--accent4); }
+  .game-stat.score .val { color: var(--accent1); }
+  .game-stat.lives .val { color: var(--accent5); }
+  .timer-bar { width: 100%; height: 6px; background: var(--surface2); border-radius: 10px; overflow: hidden; margin-bottom: 1rem; }
+  .timer-fill { height: 100%; background: linear-gradient(to right, var(--accent3), var(--accent4), var(--accent5)); border-radius: 10px; transition: width 0.1s linear; }
+  .feedback-msg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 10;
+  }
+  .feedback-msg.show { opacity: 1; transform: translate(-50%, -70%); }
+  .feedback-msg.correct { color: var(--accent3); }
+  .feedback-msg.wrong { color: var(--accent5); }
+  .game-over {
+    text-align: center;
+    padding: 2rem;
+    background: var(--surface);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .game-over h2 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 1rem; }
+  .game-over .final { font-family: 'Space Mono', monospace; font-size: 3rem; color: var(--accent1); }
+  .game-start {
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--surface);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .game-start h2 { font-family: 'Syne', sans-serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .game-start p { color: var(--text-dim); margin-bottom: 1.5rem; }
+  .diff-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .diff-btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .diff-btn.selected { border-color: var(--accent1); color: var(--accent1); background: rgba(0,212,255,0.1); }
+
+  /* CONCEPT MAP */
+  .concept-map { overflow-x: auto; }
+  .concept-svg { width: 100%; min-width: 700px; }
+
+  /* LESSON SUB-TABS */
+  .subtab-nav { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+  .subtab-btn {
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .subtab-btn:hover { color: var(--text); background: var(--surface); }
+  .subtab-btn.active { color: var(--accent4); border-color: var(--accent4); background: rgba(245,158,11,0.08); }
+  .subtab-content { display: none; }
+  .subtab-content.active { display: block; }
+
+  .scrolltop {
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    background: var(--accent1);
+    color: var(--bg);
+    border: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--glow);
+    transition: all 0.2s;
+  }
+  .scrolltop:hover { transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">STS <span>Module 3</span></div>
+    <nav>
+      <button class="nav-btn active" onclick="showPanel('home')">🏠 Home</button>
+      <button class="nav-btn" onclick="showPanel('flowchart')">📊 Flowchart ★</button>
+      <button class="nav-btn" onclick="showPanel('l1')">💻 Info Age</button>
+      <button class="nav-btn" onclick="showPanel('l2')">🌿 Biodiversity</button>
+      <button class="nav-btn" onclick="showPanel('l3')">🧬 GMO</button>
+      <button class="nav-btn" onclick="showPanel('l4')">⚛️ Nano</button>
+      <button class="nav-btn" onclick="showPanel('l5')">🧪 Gene Therapy</button>
+      <button class="nav-btn" onclick="showPanel('l6')">🌡️ Climate</button>
+      <button class="nav-btn" onclick="showPanel('flashcards')">🃏 Flashcards</button>
+      <button class="nav-btn" onclick="showPanel('quiz-panel')">📝 Quiz (100)</button>
+      <button class="nav-btn" onclick="showPanel('game')">🎮 Game</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="panel active">
+  <div class="hero">
+    <h1>Module 3 — Science, Technology & Society</h1>
+    <p>Your complete interactive study guide · 6 Lessons · 100-Item Quiz · Flashcards · Game</p>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-card" style="--card-color:#00d4ff" onclick="showPanel('flowchart')">
+      <h3>★ HIGHLIGHT</h3>
+      <h2>📊 Complete Flowcharts</h2>
+      <p>All major concept flowcharts for all 6 lessons. Likely to come out in quizzes!</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#00d4ff" onclick="showPanel('l1')">
+      <h3>Lesson 1</h3>
+      <h2>💻 The Information Age</h2>
+      <p>Mass media, digital revolution, history of IT, computers, internet, and information ethics.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#10b981" onclick="showPanel('l2')">
+      <h3>Lesson 2</h3>
+      <h2>🌿 Biodiversity & Healthy Society</h2>
+      <p>Types of biodiversity, threats, health connections, and ecosystem services.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#f59e0b" onclick="showPanel('l3')">
+      <h3>Lesson 3</h3>
+      <h2>🧬 GMOs: Science, Health & Politics</h2>
+      <p>Genetic engineering, GMO applications, benefits, risks, and Philippine context.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#7c3aed" onclick="showPanel('l4')">
+      <h3>Lesson 4</h3>
+      <h2>⚛️ The Nano World</h2>
+      <p>Nanoscience, nanomanufacturing, microscopes, benefits and concerns of nanotechnology.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#ef4444" onclick="showPanel('l5')">
+      <h3>Lesson 5</h3>
+      <h2>🧪 Aspects of Gene Therapy</h2>
+      <p>Gene therapy process, types, stem cells, somatic vs germline, and bioethics.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#06b6d4" onclick="showPanel('l6')">
+      <h3>Lesson 6</h3>
+      <h2>🌡️ Climate Change</h2>
+      <p>Definition, natural and human causes, evidence, and effects on society.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#a855f7" onclick="showPanel('flashcards')">
+      <h3>Study Tool</h3>
+      <h2>🃏 Flashcards</h2>
+      <p>Flip cards for all key terms and definitions across all 6 lessons.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#f43f5e" onclick="showPanel('quiz-panel')">
+      <h3>Assessment</h3>
+      <h2>📝 100-Item Quiz</h2>
+      <p>Full quiz with live scoring, instant feedback, and explanations.</p>
+    </div>
+    <div class="lesson-card" style="--card-color:#22d3ee" onclick="showPanel('game')">
+      <h3>Fun Mode</h3>
+      <h2>🎮 Trivia Battle</h2>
+      <p>Timed interactive game with streaks, lives, and difficulty levels.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FLOWCHART PANEL -->
+<div id="flowchart" class="panel">
+  <div class="section-title">📊 Concept Flowcharts <span class="badge">★ QUIZ HIGHLIGHT</span></div>
+
+  <!-- L1 Flowchart -->
+  <div class="flowchart-wrap">
+    <div class="flowchart-title" style="color:var(--accent1)">LESSON 1 — Information Age Flow</div>
+    <div class="flow-container">
+      <div class="flow-node start-end" style="--node-color:var(--accent1)">MASS MEDIA</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent1)">Transfer of Information<br>to General Audience</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent2)">INFORMATION AGE<br><small style="font-weight:400;font-size:0.68rem">(Digital Age / New Media Age)</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent2)">Driven by Personal Computer<br>+ Internet</div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:110px;font-size:0.75rem">Writing Systems<br>(3000 BC)</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:110px;font-size:0.75rem">Print Media<br>(1455)</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:110px;font-size:0.75rem">Broadcasting<br>(1927–1939)</div>
+        </div>
+        <div style="width:2px;background:var(--border);"></div>
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent4);min-width:110px;font-size:0.75rem">Digital Computer<br>(1830s)</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent4);min-width:110px;font-size:0.75rem">Personal Computer<br>(1975)</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent4);min-width:110px;font-size:0.75rem">Internet & Social Media<br>(1995–2013)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent5)">Information Ethics Issues:<br><small style="font-weight:400;font-size:0.68rem">Privacy · Accuracy · Property · Accessibility</small></div>
+    </div>
+  </div>
+
+  <!-- L2 Flowchart -->
+  <div class="flowchart-wrap">
+    <div class="flowchart-title" style="color:var(--accent3)">LESSON 2 — Biodiversity Flow</div>
+    <div class="flow-container">
+      <div class="flow-node start-end" style="--node-color:var(--accent3)">BIODIVERSITY<br><small style="font-weight:400;font-size:0.68rem">Variety of all life on Earth</small></div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-node" style="--node-color:var(--accent3);min-width:110px;font-size:0.75rem">🌍 Ecosystem<br>Diversity</div>
+        <div class="flow-node" style="--node-color:var(--accent3);min-width:110px;font-size:0.75rem">🐾 Species<br>Diversity</div>
+        <div class="flow-node" style="--node-color:var(--accent3);min-width:110px;font-size:0.75rem">🧬 Genetic<br>Diversity</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent4)">THREATS TO BIODIVERSITY</div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:0.7rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-node" style="--node-color:var(--accent5);min-width:95px;font-size:0.7rem;padding:0.5rem">🏚️ Habitat<br>Loss</div>
+        <div class="flow-node" style="--node-color:var(--accent5);min-width:95px;font-size:0.7rem;padding:0.5rem">🐍 Ecosystem<br>Alteration</div>
+        <div class="flow-node" style="--node-color:var(--accent5);min-width:95px;font-size:0.7rem;padding:0.5rem">🎣 Over-<br>exploitation</div>
+        <div class="flow-node" style="--node-color:var(--accent5);min-width:95px;font-size:0.7rem;padding:0.5rem">☣️ Pollution &<br>Contamination</div>
+        <div class="flow-node" style="--node-color:var(--accent5);min-width:95px;font-size:0.7rem;padding:0.5rem">🌡️ Climate<br>Change</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent2)">Impact on Human Health<br><small style="font-weight:400;font-size:0.68rem">Parkinson's · Cancer · Asthma · Diabetes · Malaria</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node start-end" style="--node-color:var(--accent3)">Need to PRESERVE &<br>CONSERVE Biodiversity</div>
+    </div>
+  </div>
+
+  <!-- L3 Flowchart -->
+  <div class="flowchart-wrap">
+    <div class="flowchart-title" style="color:var(--accent4)">LESSON 3 — GMO Flow</div>
+    <div class="flow-container">
+      <div class="flow-node start-end" style="--node-color:var(--accent4)">GENETIC ENGINEERING</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent4)">DNA Alteration<br><small style="font-weight:400;font-size:0.68rem">(not by mating/natural recombination)</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent4)">GENETICALLY MODIFIED ORGANISM (GMO)</div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:120px;font-size:0.75rem">🌾 Food & Agriculture<br><small>Pest/virus/herbicide<br>resistance, fortification</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent2);min-width:120px;font-size:0.75rem">🌸 Non-Food Crops<br><small>Flowers, paper,<br>pharma, bioremediation</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent1);min-width:120px;font-size:0.75rem">💊 Medical<br><small>Drugs, gene therapy,<br>lab research</small></div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:130px;font-size:0.75rem">✅ BENEFITS<br><small>Higher yield, nutrition<br>enhancement, less pesticide</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent5);min-width:130px;font-size:0.75rem">⚠️ RISKS<br><small>Allergies, gene mutation,<br>antibiotic resistance</small></div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent2)">BIOSAFETY FRAMEWORKS<br><small style="font-weight:400;font-size:0.68rem">Codex Alimentarius · Cartagena Protocol · PH Joint Circular 2016</small></div>
+    </div>
+  </div>
+
+  <!-- L4 Flowchart -->
+  <div class="flowchart-wrap">
+    <div class="flowchart-title" style="color:var(--accent2)">LESSON 4 — Nanotechnology Flow</div>
+    <div class="flow-container">
+      <div class="flow-node start-end" style="--node-color:var(--accent2)">NANOSCIENCE<br><small style="font-weight:400;font-size:0.68rem">Understanding extremely small things</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent2)">NANOTECHNOLOGY<br><small style="font-weight:400;font-size:0.68rem">Manipulation at atomic/subatomic scale (1nm = 10⁻⁹ m)</small></div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-node" style="--node-color:var(--accent1);min-width:110px;font-size:0.75rem">🔬 Electron<br>Microscope</div>
+        <div class="flow-node" style="--node-color:var(--accent1);min-width:110px;font-size:0.75rem">⚗️ Atomic Force<br>Microscope</div>
+        <div class="flow-node" style="--node-color:var(--accent1);min-width:110px;font-size:0.75rem">🔭 Scanning<br>Tunneling Microscope</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent3)">NANOMANUFACTURING</div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-node" style="--node-color:var(--accent3);min-width:130px;font-size:0.75rem">⬆️ Bottom-Up<br><small>Build from atoms/molecules up</small></div>
+        <div class="flow-node" style="--node-color:var(--accent4);min-width:130px;font-size:0.75rem">⬇️ Top-Down<br><small>Trim large materials to nanoscale</small></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-node" style="--node-color:var(--accent3);min-width:120px;font-size:0.75rem">✅ Benefits<br><small>Environment, Health,<br>Economy improvements</small></div>
+        <div class="flow-node" style="--node-color:var(--accent5);min-width:120px;font-size:0.75rem">⚠️ Concerns<br><small>Toxicity, pervasiveness,<br>regulation gaps</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- L5 Flowchart -->
+  <div class="flowchart-wrap">
+    <div class="flowchart-title" style="color:var(--accent5)">LESSON 5 — Gene Therapy Flow</div>
+    <div class="flow-container">
+      <div class="flow-node start-end" style="--node-color:var(--accent5)">GENE THERAPY<br><small style="font-weight:400;font-size:0.68rem">Medical technique using genes to treat/prevent disease</small></div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-node" style="--node-color:var(--accent4);min-width:120px;font-size:0.75rem">Replace mutated<br>gene with healthy copy</div>
+        <div class="flow-node" style="--node-color:var(--accent4);min-width:120px;font-size:0.75rem">Inactivate<br>improperly functioning gene</div>
+        <div class="flow-node" style="--node-color:var(--accent4);min-width:120px;font-size:0.75rem">Introduce new gene<br>to fight disease</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent5)">Delivered via CARRIER / VECTOR<br><small style="font-weight:400;font-size:0.68rem">(cannot insert gene directly)</small></div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:140px;font-size:0.75rem">SOMATIC Gene Therapy<br><small>Benefits patient only<br>NOT inherited</small></div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-node" style="--node-color:var(--accent2);min-width:140px;font-size:0.75rem">GERM-LINE Gene Therapy<br><small>Modifies germ cells<br>INHERITED by next gen</small></div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:var(--accent1)">STEM CELL GENE THERAPY<br><small style="font-weight:400;font-size:0.68rem">Embryonic Stem Cells · Somatic Stem Cells</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node start-end" style="--node-color:var(--accent4)">BIOETHICAL QUESTIONS<br><small style="font-weight:400;font-size:0.68rem">Access · Enhancement · Identity · Justice</small></div>
+    </div>
+  </div>
+
+  <!-- L6 Flowchart -->
+  <div class="flowchart-wrap">
+    <div class="flowchart-title" style="color:#06b6d4">LESSON 6 — Climate Change Flow</div>
+    <div class="flow-container">
+      <div class="flow-node start-end" style="--node-color:#06b6d4">CLIMATE CHANGE<br><small style="font-weight:400;font-size:0.68rem">Long-term shift in Earth's weather patterns</small></div>
+      <div class="flow-arrow">↓</div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center">
+        <div class="flow-branch">
+          <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin-bottom:0.4rem;font-family:Space Mono,monospace">NATURAL CAUSES</div>
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:140px;font-size:0.75rem">🌋 Volcanic Eruptions<br><small>Sulfate aerosols → cooling</small></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent3);min-width:140px;font-size:0.75rem">🌍 Orbital Changes<br><small>Milankovitch theory<br>Eccentricity·Obliquity·Precession</small></div>
+        </div>
+        <div style="width:2px;background:var(--border);"></div>
+        <div class="flow-branch">
+          <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin-bottom:0.4rem;font-family:Space Mono,monospace">HUMAN CAUSES</div>
+          <div class="flow-node" style="--node-color:var(--accent5);min-width:140px;font-size:0.75rem">🏭 Fossil Fuels<br><small>CO₂ → greenhouse effect</small></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent5);min-width:140px;font-size:0.75rem">🌲 Deforestation<br><small>CO₂ release + less uptake</small></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" style="--node-color:var(--accent5);min-width:140px;font-size:0.75rem">🐄 Agriculture/Landfills<br><small>CH₄ + N₂O emissions</small></div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node" style="--node-color:#06b6d4">EVIDENCE<br><small style="font-weight:400;font-size:0.68rem">Rising temps · Melting ice · Rising seas · Ocean acidification</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node start-end" style="--node-color:var(--accent5)">EFFECTS ON SOCIETY<br><small style="font-weight:400;font-size:0.68rem">Food scarcity · Health risks · Ecosystem damage · Flooding</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 1 -->
+<div id="l1" class="panel">
+  <div class="section-title">💻 Lesson 1 — The Information Age</div>
+  <div class="subtab-nav">
+    <button class="subtab-btn active" onclick="showSubtab('l1','overview')">Overview</button>
+    <button class="subtab-btn" onclick="showSubtab('l1','timeline')">IT Timeline</button>
+    <button class="subtab-btn" onclick="showSubtab('l1','computers')">Computers & Internet</button>
+  </div>
+  <div id="l1-overview" class="subtab-content active">
+    <div class="badge">Core Concept</div>
+    <div class="content-block">
+      <h3>What is Mass Media?</h3>
+      <p>Mass media is a technology intended for the transfer of information and ideas to the general audience. It includes television, radio, newspapers, magazines, computers, internet, and social media sites.</p>
+      <div class="highlight-box"><strong>Primary function:</strong> To provide news and information to the vast majority of the general public.</div>
+    </div>
+    <div class="content-block">
+      <h3>The Information Age</h3>
+      <p>The period from the last quarter of the 20th century when information became effortlessly accessible through computer technology. Also called:</p>
+      <div class="tag-row">
+        <span class="tag">Digital Age</span>
+        <span class="tag">New Media Age</span>
+        <span class="tag">Information Age</span>
+      </div>
+      <p style="margin-top:0.8rem">It started from the <strong>invention of personal computers</strong> and was amplified by the <strong>arrival of the Internet</strong>.</p>
+    </div>
+    <div class="content-block">
+      <h3>Information Ethics (4 Issues)</h3>
+      <div class="two-col">
+        <div class="highlight-box">🔒 <strong>Privacy</strong> — Right to control personal information</div>
+        <div class="highlight-box">✅ <strong>Accuracy</strong> — Reliability and truthfulness of data</div>
+        <div class="highlight-box">©️ <strong>Property</strong> — Intellectual property and copyright</div>
+        <div class="highlight-box">♿ <strong>Accessibility</strong> — Equal access to information</div>
+      </div>
+    </div>
+  </div>
+  <div id="l1-timeline" class="subtab-content">
+    <div class="content-block">
+      <h3>Key Events Timeline</h3>
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">3000 BC</div><div class="timeline-event">Sumerian pictographic writing</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1455</div><div class="timeline-event">Gutenberg's printing press with movable metal type</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1837</div><div class="timeline-event">Telegraph invented (GB & USA)</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1927</div><div class="timeline-event">First television invented</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1946</div><div class="timeline-event">ENIAC computer developed</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1948</div><div class="timeline-event">Claude E. Shannon proposes information theory</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1958</div><div class="timeline-event">First integrated circuit</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1969</div><div class="timeline-event">UNIX operating system developed</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1971</div><div class="timeline-event">Intel introduces first microprocessor chip</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1975</div><div class="timeline-event">Altair — first personal computer for public</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1981</div><div class="timeline-event">Osborne 1 — first true mobile computer</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1983</div><div class="timeline-event">First "laptop" computer</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1984</div><div class="timeline-event">Apple Macintosh introduced</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1995</div><div class="timeline-event">Internet Explorer; Amazon goes online</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2002</div><div class="timeline-event">Friendster founded</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2004</div><div class="timeline-event">Facebook launched</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2005</div><div class="timeline-event">YouTube launched</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2006</div><div class="timeline-event">Twitter created and launched</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2010</div><div class="timeline-event">Instagram launched</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2011</div><div class="timeline-event">Snapchat created</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="l1-computers" class="subtab-content">
+    <div class="content-block">
+      <h3>Computer — Definition</h3>
+      <p>An electronic device that can <strong>store, retrieve, and process data</strong>.</p>
+    </div>
+    <div class="content-block">
+      <h3>Types of Computers</h3>
+      <div class="tag-row">
+        <span class="tag">Personal Computer (PC)</span>
+        <span class="tag">Desktop Computer</span>
+        <span class="tag">Laptop</span>
+        <span class="tag">Personal Digital Assistant (PDA)</span>
+        <span class="tag">Server</span>
+        <span class="tag">Mainframe</span>
+        <span class="tag">Wearable Computer</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>The World Wide Web (Internet)</h3>
+      <p>A worldwide system of interconnected networks that facilitate data transmission among innumerable computers.</p>
+      <ul>
+        <li>Originally used by scientists to communicate with other scientists</li>
+        <li>Remained under government control until <strong>1984</strong></li>
+        <li>Early problem: <strong>speed</strong> — solved by fiber-optic cables (billions of bits/minute)</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>Bioinformatics</h3>
+      <p>The application of information technology to store, organize, and analyze vast amounts of biological data (e.g., genetic sequences).</p>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 2 -->
+<div id="l2" class="panel">
+  <div class="section-title">🌿 Lesson 2 — Biodiversity & Healthy Society</div>
+  <div class="subtab-nav">
+    <button class="subtab-btn active" onclick="showSubtab('l2','def')">Definition & Types</button>
+    <button class="subtab-btn" onclick="showSubtab('l2','threats')">Threats</button>
+    <button class="subtab-btn" onclick="showSubtab('l2','health')">Health Connection</button>
+  </div>
+  <div id="l2-def" class="subtab-content active">
+    <div class="content-block">
+      <h3>What is Biodiversity?</h3>
+      <p>The vast variety of life forms on Earth, viewed in structural and functional perspective — not as individual species. It is the <strong>total variety of life on Earth</strong> and how all living things fit together.</p>
+      <div class="highlight-box">Biodiversity acts as a safety net: the more diverse an ecosystem, the more resilient it is to changes like climate change or disease.</div>
+    </div>
+    <div class="content-block">
+      <h3>Three Types of Biodiversity</h3>
+      <div class="two-col">
+        <div>
+          <div class="warning-box"><strong>1. Ecosystem Diversity</strong><br>Variety of habitats, biological communities, and ecological processes (e.g., forests, grasslands, reefs).</div>
+          <div class="warning-box"><strong>2. Species Diversity</strong><br>The number and variety of species within a region or on Earth.</div>
+        </div>
+        <div>
+          <div class="warning-box"><strong>3. Genetic Diversity</strong><br>The total genetic variation within a species. Allows adaptation and evolution.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="l2-threats" class="subtab-content">
+    <div class="content-block">
+      <h3>5 Threats to Biodiversity</h3>
+      <ul>
+        <li><strong>1. Habitat Loss & Destruction</strong> — Natural habitats unable to support species; primarily due to human inhabitation and economic land use.</li>
+        <li><strong>2. Alteration in Ecosystem Composition</strong> — Introduction of invasive species or removal of keystone species; disrupts balance.</li>
+        <li><strong>3. Over-exploitation</strong> — Harvesting renewable resources faster than they can reproduce (e.g., overfishing bluefin tuna).</li>
+        <li><strong>4. Pollution & Contamination</strong> — Chemicals, plastics, waste make air/water/soil toxic; causes disease and reproductive issues.</li>
+        <li><strong>5. Global Climate Change</strong> — Temperature shifts cause species to lose habitat (e.g., polar bears losing ice, coral bleaching).</li>
+      </ul>
+    </div>
+  </div>
+  <div id="l2-health" class="subtab-content">
+    <div class="content-block">
+      <h3>Biodiversity & Human Health</h3>
+      <p>Basic needs (air, water, food, habitat) are provided by the environment. Lack of these is a significant cause of human mortality.</p>
+      <div class="highlight-box">Environmental hazards increase risk of cancer, heart disease, asthma, and other illnesses.</div>
+    </div>
+    <div class="content-block">
+      <h3>Environment-Related Illnesses</h3>
+      <div class="tag-row">
+        <span class="tag">Parkinson's Disease</span><span class="tag">Heart Disease</span><span class="tag">Cancer</span><span class="tag">COPD</span><span class="tag">Asthma</span><span class="tag">Diabetes</span><span class="tag">Obesity</span><span class="tag">Dysentery</span><span class="tag">Malaria</span><span class="tag">Depression</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>Managing Benefits & Risks</h3>
+      <ul>
+        <li>Pesticides increase crop yields BUT pose hazards to health and environment</li>
+        <li>Energy production sustains life BUT poses health hazards</li>
+        <li>Higher fossil fuel taxes → lower emissions BUT higher transportation costs</li>
+        <li>People with lower socio-economic status have greater exposure to harmful environmental conditions (social justice issue)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 3 -->
+<div id="l3" class="panel">
+  <div class="section-title">🧬 Lesson 3 — GMOs</div>
+  <div class="subtab-nav">
+    <button class="subtab-btn active" onclick="showSubtab('l3','def')">Definition</button>
+    <button class="subtab-btn" onclick="showSubtab('l3','apps')">Applications</button>
+    <button class="subtab-btn" onclick="showSubtab('l3','risks')">Benefits & Risks</button>
+    <button class="subtab-btn" onclick="showSubtab('l3','ph')">Philippine Context</button>
+  </div>
+  <div id="l3-def" class="subtab-content active">
+    <div class="content-block">
+      <h3>Genetically Modified Organism (GMO)</h3>
+      <p>An organism created through <strong>genetic engineering</strong> in which the genetic material (DNA) has been altered in a way that does not occur naturally by mating or natural recombination.</p>
+      <div class="highlight-box">GMOs were developed to advance technology for human benefit across different industries.</div>
+    </div>
+  </div>
+  <div id="l3-apps" class="subtab-content">
+    <div class="content-block">
+      <h3>GMOs in Food & Agriculture</h3>
+      <ul>
+        <li><strong>Pest resistance</strong> — engineered to resist pests</li>
+        <li><strong>Virus resistance</strong> — engineered to resist viruses</li>
+        <li><strong>Herbicide tolerance</strong> — tolerates herbicide application</li>
+        <li><strong>Fortification</strong> — fortified with minerals (e.g., Golden Rice with Vitamin A & iron)</li>
+        <li><strong>Cosmetic preservation</strong> — resists natural discoloration</li>
+        <li><strong>Increased growth rate</strong> — higher yield than normal species</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>GMOs in Non-Food & Microorganisms</h3>
+      <ul>
+        <li><strong>Flower production</strong> — modified color, extended vase life</li>
+        <li><strong>Paper production</strong> — modified for higher paper yield</li>
+        <li><strong>Pharmaceutical production</strong> — produce drugs</li>
+        <li><strong>Bioremediation</strong> — clean up polluted sites</li>
+        <li><strong>Enzyme & drug production</strong> — food processing enzymes and medicines</li>
+        <li><strong>Medical</strong> — drug production, gene therapy, lab research</li>
+      </ul>
+    </div>
+  </div>
+  <div id="l3-risks" class="subtab-content">
+    <div class="content-block">
+      <h3>Benefits of GMOs</h3>
+      <ul>
+        <li>Higher farming efficiency (less herbicide/pesticide, lower labor cost)</li>
+        <li>Increased harvest (pest/disease resistance)</li>
+        <li>Control in fertility (hybrid seed purity)</li>
+        <li>Improved food processing</li>
+        <li>Longer shelf life, enhanced color and taste</li>
+        <li>Nutritional enhancement (maize + lysine; Golden Rice + Vitamin A)</li>
+        <li>Reduced use of fertilizer and pesticides</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>Potential Risks of GMOs</h3>
+      <ul>
+        <li>Genetic engineering is young — inadequate long-term studies</li>
+        <li>Promotes mutation; long-term effects unknown</li>
+        <li>Human consumption concerns: allergic reactions, gene mutation, antibiotic resistance, nutritional value changes</li>
+        <li>May alter balance of digestive microorganisms</li>
+        <li>Toxin and allergen production</li>
+        <li>Human Genome Project concerns, mutant microorganisms, cloning</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>Biosafety Frameworks</h3>
+      <div class="tag-row">
+        <span class="tag">Codex Alimentarius Commission</span>
+        <span class="tag">Cartagena Protocol on Biosafety</span>
+        <span class="tag">International Trade Agreement on GM labeling</span>
+      </div>
+    </div>
+  </div>
+  <div id="l3-ph" class="subtab-content">
+    <div class="content-block">
+      <h3>GMOs in the Philippine Context</h3>
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">1998</div><div class="timeline-event">NCBP developed guidelines on planned release of GMOs</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">2002</div><div class="timeline-event">Dept. of Agriculture released guidelines for importation/release of GM plants</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">2004</div><div class="timeline-event">Philippines classified as one of 14 biotech mega countries</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">2006</div><div class="timeline-event">Philippines became part of the Cartagena Protocol on Biosafety</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">2010</div><div class="timeline-event">Organic Agriculture Act issued — favoring organic over GMO</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">2012</div><div class="timeline-event">Rep. Casiño filed bill for mandatory labeling of GM food</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">Dec 2015</div><div class="timeline-event">Supreme Court ordered end to field testing of GMO Bt eggplant</div></div>
+        <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">Mar 7, 2016</div><div class="timeline-event">Five agencies passed Joint Dept. Circular No. 1 on GMO rules</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 4 -->
+<div id="l4" class="panel">
+  <div class="section-title">⚛️ Lesson 4 — The Nano World</div>
+  <div class="subtab-nav">
+    <button class="subtab-btn active" onclick="showSubtab('l4','basics')">Basics</button>
+    <button class="subtab-btn" onclick="showSubtab('l4','microscopes')">Microscopes</button>
+    <button class="subtab-btn" onclick="showSubtab('l4','mfg')">Nanomanufacturing</button>
+    <button class="subtab-btn" onclick="showSubtab('l4','impact')">Benefits & Concerns</button>
+  </div>
+  <div id="l4-basics" class="subtab-content active">
+    <div class="content-block">
+      <h3>Nanoscience vs Nanotechnology</h3>
+      <p><strong>Nanoscience</strong> — Discipline of understanding extremely small things using experimental and theoretical techniques.</p>
+      <p><strong>Nanotechnology</strong> — Manipulation of matter on an atomic or subatomic scale.</p>
+    </div>
+    <div class="content-block">
+      <h3>How Small is a Nanometer?</h3>
+      <ul>
+        <li>1 nm = one billionth of a meter (10⁻⁹ m)</li>
+        <li>Human hair cross-section ≈ <strong>100,000 nanometers</strong></li>
+        <li>DNA ≈ 2.5 nm diameter</li>
+        <li>Gold atom ≈ 0.3 nm diameter</li>
+      </ul>
+      <div class="highlight-box">If a nanoparticle is the size of a soccer ball, the soccer ball would be as big as the Earth.</div>
+    </div>
+    <div class="content-block">
+      <h3>Distinct Features of Nanoscale</h3>
+      <ul>
+        <li>Scale at which much <strong>biology</strong> occurs</li>
+        <li>Scale at which <strong>quantum effects</strong> dominate material properties</li>
+        <li>Nanoscale materials have <strong>far larger surface areas</strong> than similar masses of larger-scale materials</li>
+      </ul>
+    </div>
+  </div>
+  <div id="l4-microscopes" class="subtab-content">
+    <div class="content-block">
+      <h3>Microscopes Used in Nanotechnology</h3>
+      <ul>
+        <li><strong>Electron Microscope</strong> — Utilizes a particle beam of electrons to light up a specimen and develop a magnified image.</li>
+        <li><strong>Atomic Force Microscope (AFM)</strong> — Uses a mechanical probe that gathers information from the surface of a material.</li>
+        <li><strong>Scanning Tunneling Microscope (STM)</strong> — Enables scientists to view and manipulate nanoscale particles, atoms, and small molecules.</li>
+      </ul>
+    </div>
+  </div>
+  <div id="l4-mfg" class="subtab-content">
+    <div class="content-block">
+      <h3>Nanomanufacturing</h3>
+      <p>Scaled-up, reliable, and cost-effective manufacturing of nanoscale materials, structures, devices, and systems. Leads to new products and improved materials.</p>
+    </div>
+    <div class="content-block">
+      <h3>Two Fundamental Approaches</h3>
+      <div class="two-col">
+        <div class="highlight-box"><strong>Bottom-Up Fabrication</strong><br>Builds products from atomic- and molecular-scale components upward.</div>
+        <div class="highlight-box"><strong>Top-Down Fabrication</strong><br>Trims down large pieces of materials to nanoscale.</div>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>New Assembly Approaches</h3>
+      <div class="tag-row">
+        <span class="tag">Dip Pen Lithography</span>
+        <span class="tag">Self-Assembly</span>
+        <span class="tag">Chemical Vapor Deposition</span>
+        <span class="tag">Nanoimprint Lithography</span>
+        <span class="tag">Molecular Beam Epitaxy</span>
+        <span class="tag">Roll-to-Roll Processing</span>
+        <span class="tag">Atomic Layer Epitaxy</span>
+      </div>
+    </div>
+  </div>
+  <div id="l4-impact" class="subtab-content">
+    <div class="content-block">
+      <h3>Benefits & Concerns by Sector</h3>
+      <div class="two-col">
+        <div>
+          <div class="highlight-box"><strong>Environment ✅</strong><br>Improved detection/removal of contaminants; development of benign industrial processes</div>
+          <div class="highlight-box"><strong>Health ✅</strong><br>Improved medicine delivery</div>
+          <div class="highlight-box"><strong>Economy ✅</strong><br>Better products, new jobs</div>
+        </div>
+        <div>
+          <div class="warning-box"><strong>Environment ⚠️</strong><br>High reactivity and toxicity; no nano-specific EPA regulation</div>
+          <div class="warning-box"><strong>Health ⚠️</strong><br>Can cross cell membranes; no FDA approval for cosmetics/supplements</div>
+          <div class="warning-box"><strong>Economy ⚠️</strong><br>Wealth redistribution; cost of cleanups; accessibility issues</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 5 -->
+<div id="l5" class="panel">
+  <div class="section-title">🧪 Lesson 5 — Gene Therapy</div>
+  <div class="subtab-nav">
+    <button class="subtab-btn active" onclick="showSubtab('l5','basics')">Basics</button>
+    <button class="subtab-btn" onclick="showSubtab('l5','types')">Types</button>
+    <button class="subtab-btn" onclick="showSubtab('l5','stem')">Stem Cells</button>
+    <button class="subtab-btn" onclick="showSubtab('l5','ethics')">Bioethics</button>
+  </div>
+  <div id="l5-basics" class="subtab-content active">
+    <div class="content-block">
+      <h3>Gene Therapy</h3>
+      <p>A medical technique that uses genes in treating or preventing diseases by <strong>replacing defective genes with healthy ones</strong>.</p>
+    </div>
+    <div class="content-block">
+      <h3>Three Approaches (Fliesler, 2017)</h3>
+      <ul>
+        <li>Replacement of a mutated gene that causes disease with a healthy copy</li>
+        <li>Inactivation of a mutated gene that is functioning improperly</li>
+        <li>Introducing a new gene into the body to help fight a disease</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>The Vector / Carrier</h3>
+      <p>A gene cannot be directly inserted into a human gene or cell. It must be inserted using a <strong>carrier or vector</strong> (e.g., adenovirus vectors).</p>
+    </div>
+  </div>
+  <div id="l5-types" class="subtab-content">
+    <div class="content-block">
+      <h3>Two Types of Gene Therapy</h3>
+      <div class="two-col">
+        <div class="highlight-box"><strong>Somatic Gene Therapy</strong><br>Manipulation of genes in somatic (body) cells. Benefits the patient only. <em>NOT inherited</em> by the next generation.</div>
+        <div class="highlight-box"><strong>Germ-Line Gene Therapy</strong><br>Genetic modification of germ cells (eggs/sperm). Changes <em>ARE inherited</em> by future generations.</div>
+      </div>
+    </div>
+  </div>
+  <div id="l5-stem" class="subtab-content">
+    <div class="content-block">
+      <h3>Stem Cells</h3>
+      <ul>
+        <li>"Mother cells" — potential to become any cell type in the body</li>
+        <li>Can self-renew or multiply while maintaining developmental potential</li>
+        <li>Can become: blood, heart, bones, skin, muscles, brain cells</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>Two Sources of Stem Cells</h3>
+      <div class="two-col">
+        <div class="highlight-box"><strong>Embryonic Stem Cells</strong><br>Derived from a 4–5 day old human embryo in the blastocyst phase of development.</div>
+        <div class="highlight-box"><strong>Somatic Stem Cells</strong><br>Cells that exist throughout the body after embryonic development, found inside different tissue types.</div>
+      </div>
+    </div>
+  </div>
+  <div id="l5-ethics" class="subtab-content">
+    <div class="content-block">
+      <h3>Bioethical Questions (Genetics Home Reference, 2017)</h3>
+      <ul>
+        <li>How can "good" and "bad" uses of gene therapy be distinguished?</li>
+        <li>Who decides which traits are normal vs. a disability/disorder?</li>
+        <li>Will high costs make gene therapy available only to the wealthy?</li>
+        <li>Could widespread use make society less accepting of difference?</li>
+        <li>Should gene therapy be used to enhance traits like height, intelligence, or athletic ability?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON 6 -->
+<div id="l6" class="panel">
+  <div class="section-title">🌡️ Lesson 6 — Climate Change</div>
+  <div class="subtab-nav">
+    <button class="subtab-btn active" onclick="showSubtab('l6','def')">Definition</button>
+    <button class="subtab-btn" onclick="showSubtab('l6','causes')">Causes</button>
+    <button class="subtab-btn" onclick="showSubtab('l6','evidence')">Evidence</button>
+    <button class="subtab-btn" onclick="showSubtab('l6','effects')">Effects</button>
+  </div>
+  <div id="l6-def" class="subtab-content active">
+    <div class="content-block">
+      <h3>What is Climate Change?</h3>
+      <ul>
+        <li>Statistically significant changes in climate over a continuous period</li>
+        <li>A long-term shift of Earth's average weather patterns</li>
+        <li>Often used interchangeably with <strong>global warming</strong> — a continuing temperature increase due to human activities</li>
+        <li>Primarily driven by human activities, especially <strong>Industrial Revolution's fossil fuel reliance</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div id="l6-causes" class="subtab-content">
+    <div class="content-block">
+      <h3>Natural Causes</h3>
+      <p><strong>Volcanic Eruptions:</strong></p>
+      <ul>
+        <li>Emit CO₂, SO₂, salt crystals, volcanic ash, bacteria, viruses</li>
+        <li>Cause <em>temporary cooling</em> — sulfate aerosols reflect solar radiation</li>
+        <li>Volcanoes near equator more likely to cause global cooling (wind patterns)</li>
+        <li>Volcanoes near poles less likely to cause cooling</li>
+      </ul>
+      <p style="margin-top:0.8rem"><strong>Orbital Changes (Milankovitch Theory):</strong></p>
+      <ul>
+        <li><strong>Eccentricity</strong> — Shape of Earth's orbit around the Sun</li>
+        <li><strong>Obliquity</strong> — Variation of tilt of Earth's axis from orbital plane</li>
+        <li><strong>Precession</strong> — Change in orientation of Earth's rotational axis</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h3>Human Causes — 4 Greenhouse Gases</h3>
+      <div class="two-col">
+        <div class="highlight-box">🌱 <strong>Carbon Dioxide (CO₂)</strong><br>From burning fossil fuels and deforestation</div>
+        <div class="highlight-box">🐄 <strong>Methane (CH₄)</strong><br>From agriculture, natural gas, landfills</div>
+      </div>
+      <div class="two-col" style="margin-top:0.5rem">
+        <div class="highlight-box">🌾 <strong>Nitrous Oxide (N₂O)</strong><br>From fertilizer use and fossil fuel burning</div>
+        <div class="highlight-box">❄️ <strong>Halocarbons</strong><br>Destroy ozone; caused Antarctic ozone hole</div>
+      </div>
+    </div>
+  </div>
+  <div id="l6-evidence" class="subtab-content">
+    <div class="content-block">
+      <h3>Evidence of Climate Change</h3>
+      <div class="tag-row">
+        <span class="tag">Global temperature rise</span>
+        <span class="tag">Warming ocean</span>
+        <span class="tag">Shrinking ice sheets</span>
+        <span class="tag">Glacial retreat</span>
+        <span class="tag">Decreased snow cover</span>
+        <span class="tag">Rise of sea level</span>
+        <span class="tag">Declining Arctic Sea ice</span>
+        <span class="tag">Extreme Events</span>
+        <span class="tag">Ocean Acidification</span>
+      </div>
+    </div>
+  </div>
+  <div id="l6-effects" class="subtab-content">
+    <div class="content-block">
+      <h3>Effects of Climate Change on Society</h3>
+      <ul>
+        <li>Directly affects: water, food, health, land use, environment</li>
+        <li>Declining crop yields → hundreds of millions unable to produce/buy food</li>
+        <li>Increased deaths from malnutrition and heat stress worldwide</li>
+        <li>Ecosystems particularly vulnerable</li>
+        <li>Ocean acidification → major effects on marine ecosystems and fish stocks</li>
+        <li>Melting/collapse of ice sheets → rising sea levels</li>
+        <li>Increased flood risks in wet season; reduced water in dry season</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="flashcards" class="panel">
+  <div class="section-title">🃏 Flashcards — All Lessons</div>
+  <div class="fc-controls">
+    <button class="fc-filter-btn active" onclick="filterFC('all', this)">All</button>
+    <button class="fc-filter-btn" onclick="filterFC('L1', this)">L1 Info Age</button>
+    <button class="fc-filter-btn" onclick="filterFC('L2', this)">L2 Biodiversity</button>
+    <button class="fc-filter-btn" onclick="filterFC('L3', this)">L3 GMO</button>
+    <button class="fc-filter-btn" onclick="filterFC('L4', this)">L4 Nano</button>
+    <button class="fc-filter-btn" onclick="filterFC('L5', this)">L5 Gene Therapy</button>
+    <button class="fc-filter-btn" onclick="filterFC('L6', this)">L6 Climate</button>
+    <button class="btn btn-secondary" onclick="shuffleFC()" style="margin-left:auto">🔀 Shuffle</button>
+  </div>
+  <div class="fc-grid" id="fc-grid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-panel" class="panel">
+  <div class="section-title">📝 100-Item Quiz — Live Scoring</div>
+  <div id="quiz-done-banner" class="quiz-done-banner">
+    <h2>🎉 Quiz Complete!</h2>
+    <div class="big-score" id="final-score-display">0/100</div>
+    <p id="final-grade-msg"></p>
+    <button class="btn btn-primary" onclick="resetQuiz()" style="margin-top:1rem">🔁 Retake Quiz</button>
+  </div>
+  <div id="quiz-header" class="quiz-header">
+    <div>
+      <div class="score-display" id="live-score">0 / 0<span>Score</span></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="quiz-progress" style="width:0%"></div></div>
+      <div class="progress-text" id="quiz-progress-text">0 / 100 answered</div>
+    </div>
+    <div>
+      <div class="score-display" id="live-pct" style="color:var(--accent1)">0%<span>Accuracy</span></div>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="scrollToTop()">⬆ Top</button>
+      <button class="btn btn-danger" onclick="resetQuiz()">🔁 Reset</button>
+    </div>
+  </div>
+  <div id="quiz-container"></div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="panel">
+  <div class="section-title">🎮 Trivia Battle</div>
+  <div class="game-wrap">
+    <div id="game-start-screen" class="game-start">
+      <h2>⚡ Module 3 Trivia Battle</h2>
+      <p>Answer quickly! 15 seconds per question. 3 lives total.</p>
+      <div class="diff-btns">
+        <button class="diff-btn selected" onclick="selectDiff('easy',this)">🟢 Easy</button>
+        <button class="diff-btn" onclick="selectDiff('medium',this)">🟡 Medium</button>
+        <button class="diff-btn" onclick="selectDiff('hard',this)">🔴 Hard</button>
+      </div>
+      <button class="btn btn-primary" onclick="startGame()" style="font-size:1rem;padding:0.8rem 2.5rem">START BATTLE</button>
+    </div>
+    <div id="game-play-screen" style="display:none">
+      <div class="game-stats">
+        <div class="game-stat score"><div class="val" id="g-score">0</div><div class="lbl">Score</div></div>
+        <div class="game-stat streak"><div class="val" id="g-streak">0🔥</div><div class="lbl">Streak</div></div>
+        <div class="game-stat lives"><div class="val" id="g-lives">❤️❤️❤️</div><div class="lbl">Lives</div></div>
+        <div class="game-stat"><div class="val" id="g-qnum">1/20</div><div class="lbl">Question</div></div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+      <div class="game-card">
+        <div class="feedback-msg" id="fb-msg">CORRECT!</div>
+        <div class="q-topic" id="g-topic" style="position:relative;margin-bottom:0.5rem"></div>
+        <div class="game-q" id="g-question"></div>
+        <div class="game-opts" id="g-opts"></div>
+      </div>
+    </div>
+    <div id="game-over-screen" class="game-over">
+      <h2 id="go-title">Game Over!</h2>
+      <div class="final" id="go-score">0</div>
+      <p id="go-msg" style="color:var(--text-dim);margin-bottom:1.5rem"></p>
+      <button class="btn btn-primary" onclick="resetGame()">🔁 Play Again</button>
+      <button class="btn btn-secondary" onclick="showPanel('quiz-panel')" style="margin-left:0.5rem">📝 Full Quiz</button>
+    </div>
+  </div>
+</div>
+
+<button class="scrolltop" id="scrolltop" onclick="scrollToTop()">↑</button>
+
+<script>
+// ============================
+// NAVIGATION
+// ============================
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['home','flowchart','l1','l2','l3','l4','l5','l6','flashcards','quiz-panel','game'];
+  const btns = document.querySelectorAll('.nav-btn');
+  const i = idx.indexOf(id);
+  if (i >= 0 && btns[i]) btns[i].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showSubtab(lesson, tab) {
+  document.querySelectorAll(`#${lesson} .subtab-content`).forEach(c => c.classList.remove('active'));
+  document.querySelectorAll(`#${lesson} .subtab-btn`).forEach(b => b.classList.remove('active'));
+  document.getElementById(`${lesson}-${tab}`).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function scrollToTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+
+window.addEventListener('scroll', () => {
+  const st = document.getElementById('scrolltop');
+  st.style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+
+// ============================
+// FLASHCARD DATA
+// ============================
+const flashcards = [
+  // L1
+  {lesson:'L1', term:'Mass Media', def:'Technology intended for the transfer of information and ideas to the general audience; includes TV, radio, newspapers, internet, social media.'},
+  {lesson:'L1', term:'Information Age', def:'Period from the last quarter of the 20th century when info became widely accessible through computer technology. Also called Digital Age or New Media Age.'},
+  {lesson:'L1', term:'Bioinformatics', def:'Application of information technology to store, organize, and analyze vast amounts of biological data such as genetic sequences.'},
+  {lesson:'L1', term:'ENIAC', def:'Early electronic computer developed in 1946 — one of the first general-purpose digital computers.'},
+  {lesson:'L1', term:'Gutenberg Press', def:'Invented in 1455 by Johannes Gutenberg; used movable metal type and revolutionized mass communication and information spread.'},
+  {lesson:'L1', term:'Information Ethics', def:'Ethical issues arising from information technology including: Privacy, Accuracy, Property, and Accessibility.'},
+  {lesson:'L1', term:'UNIX', def:'Operating system developed in 1969 that could handle multitasking; a major milestone in computing history.'},
+  {lesson:'L1', term:'Fiber-Optic Cables', def:'Technology that allowed transmission of billions of bits of information per minute, solving the early internet speed problem.'},
+  // L2
+  {lesson:'L2', term:'Biodiversity', def:'The vast variety of all life forms on Earth, defined in structural and functional perspective — not as individual species. It is the total variety of life and how they fit together.'},
+  {lesson:'L2', term:'Ecosystem Diversity', def:'One of three types of biodiversity; refers to the variety of habitats, biological communities, and ecological processes.'},
+  {lesson:'L2', term:'Species Diversity', def:'One of three types of biodiversity; the number and variety of different species within a region or on Earth.'},
+  {lesson:'L2', term:'Genetic Diversity', def:'One of three types of biodiversity; the total variation in genetic characteristics within a species.'},
+  {lesson:'L2', term:'Habitat Loss', def:'Primary threat to biodiversity; a process where natural habitat becomes unable to support the species present, often due to human development.'},
+  {lesson:'L2', term:'Over-exploitation', def:'Harvesting renewable resources faster than they can naturally reproduce; e.g., overfishing bluefin tuna.'},
+  {lesson:'L2', term:'Coral Bleaching', def:'Environmental phenomenon caused by rising ocean temperatures — a direct consequence of climate change threatening marine biodiversity.'},
+  {lesson:'L2', term:'Invasive Species', def:'Non-native species introduced into an ecosystem that outcompetes local species, disrupting the ecosystem balance.'},
+  // L3
+  {lesson:'L3', term:'GMO', def:'Genetically Modified Organism — an organism whose DNA has been altered through genetic engineering in ways that do not occur naturally by mating.'},
+  {lesson:'L3', term:'Genetic Engineering', def:'Scientific process of directly manipulating an organism\'s genome using biotechnology to alter DNA.'},
+  {lesson:'L3', term:'Pest Resistance (GMO)', def:'A GMO trait where plants are engineered to resist certain insect pests without needing pesticides.'},
+  {lesson:'L3', term:'Golden Rice', def:'A GMO crop fortified with Vitamin A and iron; an example of nutritional enhancement through genetic engineering.'},
+  {lesson:'L3', term:'Bioremediation', def:'Use of modified plants/microorganisms to clean up and remove pollutants from contaminated sites.'},
+  {lesson:'L3', term:'Codex Alimentarius', def:'International food safety commission that developed principles and guidelines ensuring biosafety on GMOs.'},
+  {lesson:'L3', term:'Cartagena Protocol', def:'International agreement on biosafety of GMOs; the Philippines joined in 2006.'},
+  {lesson:'L3', term:'Bt Eggplant', def:'GMO eggplant in the Philippines; its field testing was ordered stopped by the Supreme Court in December 2015.'},
+  // L4
+  {lesson:'L4', term:'Nanoscience', def:'A discipline of understanding extremely small things, using commonly accepted experimental and theoretical techniques.'},
+  {lesson:'L4', term:'Nanotechnology', def:'The manipulation of matter on an atomic or subatomic scale; 1 nanometer = one billionth of a meter.'},
+  {lesson:'L4', term:'Nanometer', def:'Unit of measurement; 1 nm = 10⁻⁹ m (one billionth of a meter). A human hair is about 80,000–100,000 nm wide.'},
+  {lesson:'L4', term:'Electron Microscope', def:'Scientific instrument that uses a particle beam of electrons to illuminate a specimen and produce a highly magnified image.'},
+  {lesson:'L4', term:'Atomic Force Microscope', def:'Scientific instrument that uses a mechanical probe to gather surface information from nanoscale materials.'},
+  {lesson:'L4', term:'Scanning Tunneling Microscope', def:'Instrument that enables scientists to view and manipulate nanoscale particles, atoms, and small molecules.'},
+  {lesson:'L4', term:'Bottom-Up Fabrication', def:'Nanomanufacturing approach that builds products upward from atomic- and molecular-scale components.'},
+  {lesson:'L4', term:'Top-Down Fabrication', def:'Nanomanufacturing approach that trims large pieces of materials down to nanoscale.'},
+  {lesson:'L4', term:'Self-Assembly', def:'Nanoscale assembly technique where components join together to form organized structures without external direction.'},
+  // L5
+  {lesson:'L5', term:'Gene Therapy', def:'Medical technique that uses genes to treat or prevent diseases by replacing defective genes with healthy ones.'},
+  {lesson:'L5', term:'Vector (Gene Therapy)', def:'A carrier used to deliver a gene into a cell; genes cannot be directly inserted and need a carrier such as an adenovirus.'},
+  {lesson:'L5', term:'Somatic Gene Therapy', def:'Type of gene therapy that manipulates genes in body cells; benefits the patient but is NOT inherited by the next generation.'},
+  {lesson:'L5', term:'Germ-Line Gene Therapy', def:'Type of gene therapy that modifies germ cells (eggs/sperm); changes ARE inherited by future generations.'},
+  {lesson:'L5', term:'Stem Cells', def:'"Mother cells" with potential to become any cell type in the body; can self-renew and multiply.'},
+  {lesson:'L5', term:'Embryonic Stem Cells', def:'Stem cells derived from a 4–5 day old human embryo in the blastocyst phase of development.'},
+  {lesson:'L5', term:'Somatic Stem Cells', def:'Stem cells that exist throughout the body after embryonic development, found inside different tissue types.'},
+  {lesson:'L5', term:'Bioethics of Gene Therapy', def:'Ethical questions: who defines "normal"? Will only wealthy benefit? Should it enhance traits like intelligence or height?'},
+  // L6
+  {lesson:'L6', term:'Climate Change', def:'Statistically significant changes in climate over a continuous period; often used interchangeably with global warming.'},
+  {lesson:'L6', term:'Global Warming', def:'Continuing temperature increase of Earth\'s climate primarily due to human activities like burning fossil fuels.'},
+  {lesson:'L6', term:'Greenhouse Effect', def:'Natural process where atmospheric gases trap solar heat; human activities have accelerated this at unprecedented rates.'},
+  {lesson:'L6', term:'Milankovitch Theory', def:'Theory that Earth\'s orbital changes (eccentricity, obliquity, precession) cause variations in solar energy and thus climate change.'},
+  {lesson:'L6', term:'Eccentricity', def:'Part of Milankovitch theory; describes the shape (oval vs. circular) of Earth\'s orbit around the Sun.'},
+  {lesson:'L6', term:'Obliquity', def:'Part of Milankovitch theory; variation of the tilt of Earth\'s axis away from the orbital plane.'},
+  {lesson:'L6', term:'Precession', def:'Part of Milankovitch theory; the change in orientation (wobble) of Earth\'s rotational axis.'},
+  {lesson:'L6', term:'Halocarbons', def:'Greenhouse gases released by human activities; destroy ozone in the stratosphere and have caused the Antarctic ozone hole.'},
+  {lesson:'L6', term:'Ocean Acidification', def:'Decrease in ocean pH due to absorption of CO₂; major effect of climate change with adverse consequences for marine life.'},
+];
+
+let currentFilter = 'all';
+
+function renderFlashcards(cards) {
+  const grid = document.getElementById('fc-grid');
+  grid.innerHTML = '';
+  cards.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'fc-card';
+    div.dataset.lesson = c.lesson;
+    div.innerHTML = `<div class="fc-inner">
+      <div class="fc-front">
+        <div class="fc-q">${c.lesson} — Click to flip</div>
+        <div class="fc-term">${c.term}</div>
+        <div class="fc-hint">tap to reveal definition</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-def">${c.def}</div>
+      </div>
+    </div>`;
+    div.addEventListener('click', () => div.classList.toggle('flipped'));
+    grid.appendChild(div);
+  });
+}
+
+function filterFC(lesson, btn) {
+  document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = lesson;
+  const filtered = lesson === 'all' ? flashcards : flashcards.filter(c => c.lesson === lesson);
+  renderFlashcards(filtered);
+}
+
+function shuffleFC() {
+  const filtered = currentFilter === 'all' ? [...flashcards] : flashcards.filter(c => c.lesson === currentFilter);
+  for (let i = filtered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+  }
+  renderFlashcards(filtered);
+}
+
+renderFlashcards(flashcards);
+
+// ============================
+// QUIZ DATA — 100 QUESTIONS
+// ============================
+const quizData = [
+  // L1 — 17 questions
+  {topic:'L1: Info Age', q:'What is mass media?', opts:['Technology for transferring information to general audience','Only television and radio','A government communication system','Social media platforms only'], ans:0, exp:'Mass media includes all platforms for information transfer to the general audience.'},
+  {topic:'L1: Info Age', q:'What other names is the Information Age known by?', opts:['Digital Age and New Media Age','Computer Age and Tech Age','Online Age and Web Age','Modern Age and Science Age'], ans:0, exp:'The Information Age is also called the Digital Age and the New Media Age.'},
+  {topic:'L1: Info Age', q:'What started the Information Age?', opts:['Invention of personal computer, amplified by the Internet','Invention of television','The printing press','Discovery of electricity'], ans:0, exp:'The Information Age started from the personal computer and was amplified by the Internet.'},
+  {topic:'L1: Info Age', q:'When was the ENIAC computer developed?', opts:['1946','1958','1969','1975'], ans:0, exp:'ENIAC was developed in 1946 as one of the first digital computers.'},
+  {topic:'L1: Info Age', q:'Who invented the printing press using movable metal type?', opts:['Johannes Gutenberg','Samuel Johnson','Benjamin Franklin','Leonardo da Vinci'], ans:0, exp:'Johannes Gutenberg invented the printing press with movable metal type in 1455.'},
+  {topic:'L1: Info Age', q:'What year was Facebook launched?', opts:['2004','2002','2006','2005'], ans:0, exp:'Facebook was launched as a social networking service in 2004.'},
+  {topic:'L1: Info Age', q:'What was Friendster?', opts:['A social networking site founded in 2002','A search engine from 1997','A music streaming service','An email platform'], ans:0, exp:'Friendster was a social networking site founded by Jonathan Abrams in 2002.'},
+  {topic:'L1: Info Age', q:'What are the four issues of information ethics?', opts:['Privacy, Accuracy, Property, Accessibility','Speed, Security, Access, Data','Truth, Rights, Sharing, Safety','Freedom, Equity, Data, Law'], ans:0, exp:'Information ethics involves Privacy, Accuracy, Property, and Accessibility.'},
+  {topic:'L1: Info Age', q:'What is bioinformatics?', opts:['Application of IT to store and analyze biological data','Study of computer viruses','Internet-based biology research','Programming for genetics labs'], ans:0, exp:'Bioinformatics applies IT to store, organize, and analyze vast amounts of biological data.'},
+  {topic:'L1: Info Age', q:'Which year was Twitter created and launched?', opts:['2006','2005','2007','2008'], ans:0, exp:'Twitter was created and launched in 2006.'},
+  {topic:'L1: Info Age', q:'What was the first "laptop" computer made in?', opts:['1983','1981','1984','1977'], ans:0, exp:'The first laptop computer was made in 1983.'},
+  {topic:'L1: Info Age', q:'When did the internet remain under government control until?', opts:['1984','1975','1990','1995'], ans:0, exp:'The internet remained under government control until 1984.'},
+  {topic:'L1: Info Age', q:'What early problem did internet users face?', opts:['Speed','Privacy','Storage','Access'], ans:0, exp:'One early problem faced by Internet users was speed, which was later solved by fiber-optic cables.'},
+  {topic:'L1: Info Age', q:'What is a computer?', opts:['An electronic device that can store, retrieve, and process data','A device that only stores data','A tool for internet access only','A machine for calculations only'], ans:0, exp:'A computer is an electronic device that can store, retrieve, and process data.'},
+  {topic:'L1: Info Age', q:'When was Instagram launched?', opts:['2010','2011','2009','2012'], ans:0, exp:'Instagram was launched as a free mobile app for iOS in 2010.'},
+  {topic:'L1: Info Age', q:'What is the Osborne 1?', opts:['The first true mobile computer (1981)','The first laptop (1983)','The first PC for public (1975)','The first internet browser'], ans:0, exp:'The Osborne 1, created in 1981, is considered the first true mobile computer by historians.'},
+  {topic:'L1: Info Age', q:'Claude E. Shannon is associated with what field?', opts:['Information theory (1948)','Computer graphics','Network security','Artificial intelligence'], ans:0, exp:'Claude E. Shannon proposed the birth of field-of-information theory in 1948.'},
+  // L2 — 17 questions
+  {topic:'L2: Biodiversity', q:'How is biodiversity defined?', opts:['Vast variety of all life forms on Earth viewed structurally and functionally','Only the number of animal species','The diversity of plant life only','The number of ecosystems on Earth'], ans:0, exp:'Biodiversity is the vast variety of all living things on Earth, defined structurally and functionally.'},
+  {topic:'L2: Biodiversity', q:'What are the three types of biodiversity?', opts:['Ecosystem, Species, Genetic','Animal, Plant, Microbial','Water, Land, Air','Local, National, Global'], ans:0, exp:'The three types are Ecosystem Diversity, Species Diversity, and Genetic Diversity.'},
+  {topic:'L2: Biodiversity', q:'What does biodiversity act as for ecosystems?', opts:['A safety net — more diverse = more resilient','A food source','A climate regulator only','A water filter only'], ans:0, exp:'Biodiversity acts as a safety net; the more diverse an ecosystem, the more resilient to change.'},
+  {topic:'L2: Biodiversity', q:'What is the primary contributing factor to habitat loss?', opts:['Human inhabitation and land use for economic gains','Natural disasters','Climate change alone','Ocean pollution'], ans:0, exp:'The major contributing factor to habitat loss is human inhabitation and use of land for economic gains.'},
+  {topic:'L2: Biodiversity', q:'What is over-exploitation?', opts:['Harvesting renewable resources faster than they can reproduce','Destroying habitats','Introducing invasive species','Industrial pollution'], ans:0, exp:'Over-exploitation is harvesting resources faster than they can naturally reproduce.'},
+  {topic:'L2: Biodiversity', q:'What causes coral bleaching?', opts:['Rising ocean temperatures due to climate change','Ocean acidification only','Plastic pollution','Invasive fish species'], ans:0, exp:'Coral bleaching is caused by rising ocean temperatures — a direct effect of climate change.'},
+  {topic:'L2: Biodiversity', q:'Which disease is associated with environmental factors?', opts:['Parkinson\'s disease','Influenza','Chicken pox','HIV/AIDS'], ans:0, exp:'Parkinson\'s disease is among the environment-related illnesses listed in the module.'},
+  {topic:'L2: Biodiversity', q:'What does genetic diversity refer to?', opts:['Total genetic variation within a species','Number of species in an area','Variety of habitats','Diversity of ecosystems'], ans:0, exp:'Genetic diversity is the total genetic variation within a species allowing adaptation.'},
+  {topic:'L2: Biodiversity', q:'What happens when an ecosystem is not well cared for?', opts:['Biodiversity changes cause erratic effects on wildlife, marine life, and humans','Only animals are affected','Only plants suffer','Weather becomes unpredictable only'], ans:0, exp:'Poorly maintained ecosystems cause erratic effects on wildlife, marine life, AND humans.'},
+  {topic:'L2: Biodiversity', q:'Which of the following is NOT a threat to biodiversity?', opts:['Reforestation','Habitat loss','Pollution','Over-exploitation'], ans:0, exp:'Reforestation is actually beneficial to biodiversity; the threats are habitat loss, pollution, etc.'},
+  {topic:'L2: Biodiversity', q:'Alteration in ecosystem composition refers to...', opts:['Changes caused by invasive species or removal of keystone species','Natural seasonal changes','Changes due to rainfall','Evolution of species'], ans:0, exp:'Ecosystem composition alteration is caused by invasive species or removal of keystone species.'},
+  {topic:'L2: Biodiversity', q:'What social justice concern is raised in health and environment management?', opts:['Lower socio-economic groups have greater exposure to harmful environments','Rich countries pollute more','Health costs are equal for all','Environmental laws favor the poor'], ans:0, exp:'People with lower socio-economic status have greater exposure to harmful environmental conditions.'},
+  {topic:'L2: Biodiversity', q:'What does the statement "nature is our infrastructure" mean?', opts:['Ecosystems regulate climate, filter water, and protect us from disease','Nature is a tourist resource','Nature provides building materials','Wildlife supports the economy'], ans:0, exp:'Nature is our infrastructure: ecosystems regulate climate, filter water, and protect from disease.'},
+  {topic:'L2: Biodiversity', q:'What is ecosystem diversity?', opts:['Variety of habitats, biological communities, and ecological processes','Only tropical rainforest types','Number of food chains','Different types of weather'], ans:0, exp:'Ecosystem diversity is the variety of habitats, biological communities, and ecological processes.'},
+  {topic:'L2: Biodiversity', q:'Which is an example of over-exploitation?', opts:['Overfishing bluefin tuna','Introducing goldfish to a pond','Burning fossil fuels','Deforesting a hillside'], ans:0, exp:'Overfishing bluefin tuna is a classic example of over-exploitation — not given time to breed.'},
+  {topic:'L2: Biodiversity', q:'What role do bats play in warm climates?', opts:['Important pollinators and seed dispersers','Primary predators','Water filter organisms','Temperature regulators'], ans:0, exp:'In warm climates, bats are important pollinators and seed dispersers of many plants important to humans.'},
+  {topic:'L2: Biodiversity', q:'Significant decline in biodiversity has direct human impact when...', opts:['The ecosystem can no longer provide physical and social needs of humans','Only when all species go extinct','Food becomes scarce only','Water becomes polluted only'], ans:0, exp:'Biodiversity decline impacts humans when ecosystems can no longer provide physical and social needs.'},
+  // L3 — 17 questions
+  {topic:'L3: GMO', q:'What is a GMO?', opts:['An organism with DNA altered through genetic engineering','Any organism grown in a lab','A hybrid plant created by cross-pollination','A cloned organism'], ans:0, exp:'A GMO is an organism whose DNA has been altered through genetic engineering, not by natural mating.'},
+  {topic:'L3: GMO', q:'What is Golden Rice fortified with?', opts:['Vitamin A and iron','Vitamin C and calcium','Protein and zinc','Vitamin D and phosphorus'], ans:0, exp:'Golden Rice is a GMO crop fortified with Vitamin A and iron.'},
+  {topic:'L3: GMO', q:'What is bioremediation (in context of GMOs)?', opts:['Using modified plants to clean up polluted sites','Growing food in polluted soil','Reducing waste with bacteria','Treating water with chemicals'], ans:0, exp:'Bioremediation uses modified plants to assist in cleaning up polluted/contaminated sites.'},
+  {topic:'L3: GMO', q:'Which international framework ensures biosafety of GMOs?', opts:['Cartagena Protocol on Biosafety','Paris Agreement','Kyoto Protocol','Montreal Protocol'], ans:0, exp:'The Cartagena Protocol on Biosafety is specifically about GMO biosafety.'},
+  {topic:'L3: GMO', q:'When did the Philippines join the Cartagena Protocol?', opts:['2006','2002','2010','2004'], ans:0, exp:'The Philippines became part of the Cartagena Protocol on Biosafety in 2006.'},
+  {topic:'L3: GMO', q:'What did the Philippine Supreme Court do in December 2015?', opts:['Ordered end to field testing of Bt eggplant','Approved commercial GMO crops','Banned all GMO imports','Passed mandatory GMO labeling'], ans:0, exp:'In December 2015, the Supreme Court ordered an end to field testing of GMO Bt eggplant.'},
+  {topic:'L3: GMO', q:'What is herbicide tolerance in GMOs?', opts:['Engineered plants that can tolerate herbicide application','Plants that produce their own herbicide','Plants resistant to drought','Plants that grow faster with chemicals'], ans:0, exp:'Herbicide tolerance means GMO plants are engineered to tolerate herbicide without dying.'},
+  {topic:'L3: GMO', q:'What year did the Philippines pass Joint Department Circular No. 1 on GMO rules?', opts:['2016','2012','2015','2010'], ans:0, exp:'Five government agencies passed Joint Dept. Circular No. 1 in series 2016 on March 7, 2016.'},
+  {topic:'L3: GMO', q:'Which concern is raised about GMO consumption?', opts:['More allergic reactions and antibiotic resistance','Only positive nutritional effects','No digestive changes','Improved immunity'], ans:0, exp:'GMO consumption concerns include allergic reactions, gene mutation, and antibiotic resistance.'},
+  {topic:'L3: GMO', q:'What is cosmetic preservation in GMOs?', opts:['Modified plants resist natural discoloration','Plants with enhanced flavor','Plants with improved shape','Plants with uniform color'], ans:0, exp:'Cosmetic preservation means GMO plants are modified to resist natural discoloration.'},
+  {topic:'L3: GMO', q:'In what year was the Philippines classified as a biotech mega country?', opts:['2004','2002','2006','2008'], ans:0, exp:'In 2004, Philippines was classified by ISAAA as one of 14 biotech mega countries.'},
+  {topic:'L3: GMO', q:'What does the Codex Alimentarius Commission do?', opts:['Develops principles ensuring food safety and GMO biosafety','Regulates pharmaceutical drugs','Manages international trade agreements','Sets agricultural subsidies'], ans:0, exp:'The Codex Alimentarius Commission develops principles and guidelines for food safety including GMOs.'},
+  {topic:'L3: GMO', q:'What is one benefit of GMO farming related to cost?', opts:['Less use of herbicides/pesticides and lower labor costs','Higher seed costs offset by larger harvests','Eliminates need for irrigation','Reduces land use requirements'], ans:0, exp:'GMO farming increases efficiency through less herbicide/pesticide use and lower labor costs.'},
+  {topic:'L3: GMO', q:'What is the Human Genome Project concern related to GMOs?', opts:['It raises concerns about genetic privacy and modification risks','It proves GMOs are safe','It disproves GMO benefits','It regulates GMO production'], ans:0, exp:'HGP is one of the other potential risks raising major concern alongside mutation and cloning.'},
+  {topic:'L3: GMO', q:'The 2010 Organic Agriculture Act in the Philippines...', opts:['Encouraged organic agriculture over GMO-related agriculture','Mandated GMO labeling','Banned all pesticides','Approved commercial Bt crops'], ans:0, exp:'The 2010 Organic Agriculture Act encouraged organic agriculture rather than GMO-related agriculture.'},
+  {topic:'L3: GMO', q:'What does virus resistance in GMO plants mean?', opts:['Plants are engineered to resist specific plant viruses','Plants kill viruses in soil','Plants produce antiviral chemicals','Plants grow faster after virus exposure'], ans:0, exp:'Virus resistance means GMO plants have been engineered to resist certain viruses that affect crops.'},
+  {topic:'L3: GMO', q:'GMOs in non-food crops include which application?', opts:['Modified trees for higher paper production yield','Enhanced nutritional content of wheat','Pest-resistant maize','Drought-resistant rice'], ans:0, exp:'Paper production is a non-food GMO application: trees are modified for higher paper yield.'},
+  // L4 — 17 questions
+  {topic:'L4: Nanotechnology', q:'What is nanotechnology?', opts:['Manipulation of matter on atomic or subatomic scale','Study of very small organisms','Manufacturing of miniature electronics','Computer programming at micro level'], ans:0, exp:'Nanotechnology refers to the manipulation of matter on an atomic or subatomic scale.'},
+  {topic:'L4: Nanotechnology', q:'How big is one nanometer?', opts:['One billionth of a meter (10⁻⁹ m)','One millionth of a meter','One thousandth of a meter','One trillionth of a meter'], ans:0, exp:'One nanometer = one billionth (10⁻⁹) of a meter.'},
+  {topic:'L4: Nanotechnology', q:'A human hair cross-section is approximately how many nanometers?', opts:['80,000–100,000 nm','1,000 nm','500 nm','10,000 nm'], ans:0, exp:'A human hair cross-section is about 80,000–100,000 nanometers wide.'},
+  {topic:'L4: Nanotechnology', q:'What is the Electron Microscope used for?', opts:['Using electron beams to create magnified images of specimens','Measuring atomic weight of materials','Detecting radiation in samples','Recording sound waves'], ans:0, exp:'The electron microscope uses a particle beam of electrons to illuminate specimens and create magnified images.'},
+  {topic:'L4: Nanotechnology', q:'The Atomic Force Microscope...', opts:['Uses a mechanical probe to gather surface information','Uses laser beams to see atoms','Measures electrical conductivity','Detects magnetic fields'], ans:0, exp:'The AFM uses a mechanical probe that gathers information from the surface of a material.'},
+  {topic:'L4: Nanotechnology', q:'Bottom-up fabrication in nanomanufacturing means...', opts:['Building products from atomic and molecular components upward','Trimming large materials to nanoscale','Using chemical reactions to form layers','Printing nanostructures on surfaces'], ans:0, exp:'Bottom-up fabrication builds products from atomic- and molecular-scale components upward.'},
+  {topic:'L4: Nanotechnology', q:'Top-down fabrication means...', opts:['Trimming large pieces of materials down to nanoscale','Building from atoms up','Chemical vapor deposition','Self-assembly of molecules'], ans:0, exp:'Top-down fabrication trims down large pieces of materials to nanoscale.'},
+  {topic:'L4: Nanotechnology', q:'What is self-assembly in nanotechnology?', opts:['Components join to form organized structures without external direction','Robots assemble nano-devices','Scientists manually position atoms','Chemical reactions build structures step by step'], ans:0, exp:'Self-assembly: a set of components joins to form an organized structure without outside direction.'},
+  {topic:'L4: Nanotechnology', q:'What is dip pen lithography?', opts:['AFM tip dipped in fluid to "write" on a surface','Printing circuit boards at nanoscale','Laser etching of nano-patterns','Stamping nano-features on surfaces'], ans:0, exp:'Dip pen lithography uses an AFM tip dipped in chemical fluid to write on a surface.'},
+  {topic:'L4: Nanotechnology', q:'Which is a distinct feature of the nanoscale?', opts:['Scale at which quantum effects dominate material properties','Where gravity has no effect','Where light bends completely','Where chemical reactions stop'], ans:0, exp:'At nanoscale, quantum effects dominate properties of materials — a distinct nanoscale feature.'},
+  {topic:'L4: Nanotechnology', q:'Nanomanufacturing is best defined as...', opts:['Scaled-up, reliable, cost-effective manufacturing of nanoscale materials and systems','Making tiny versions of existing products','Programming molecular computers','Studying subatomic physics'], ans:0, exp:'Nanomanufacturing is scaled-up, reliable, cost-effective manufacturing of nanoscale materials, structures, devices, and systems.'},
+  {topic:'L4: Nanotechnology', q:'What is a health concern about nanotechnology?', opts:['Nanoparticles can cross cell membranes and translocate in the body','Nanotechnology always improves health','Nanoparticles are too large to enter cells','Nanotechnology only affects electronics'], ans:0, exp:'A health concern is nanoparticles\' ability to cross cell membranes and move through the body.'},
+  {topic:'L4: Nanotechnology', q:'Which is an environmental benefit of nanotechnology?', opts:['Improved detection and removal of contaminants','Zero environmental footprint','Complete elimination of industrial waste','Makes fossil fuels cleaner'], ans:0, exp:'Nanotechnology can improve detection and removal of environmental contaminants.'},
+  {topic:'L4: Nanotechnology', q:'What is atomic layer epitaxy?', opts:['Laying down one-atom-thick layers on a surface','Creating atom-sized explosions','Separating atomic layers','Fusing atoms together'], ans:0, exp:'Atomic layer epitaxy is a nanomanufacturing technique of laying down one-atom-thick layers on a surface.'},
+  {topic:'L4: Nanotechnology', q:'Nanoscale materials have what compared to larger-scale materials of similar mass?', opts:['Far larger surface areas','Smaller surface areas','Same surface areas','Higher density'], ans:0, exp:'Nanoscale materials have far larger surface areas than similar masses of larger-scale materials.'},
+  {topic:'L4: Nanotechnology', q:'What does the Scanning Tunneling Microscope enable?', opts:['Scientists to view AND manipulate nanoscale particles and atoms','Only viewing nano-materials','Measuring electrical properties','Detecting chemical composition'], ans:0, exp:'The STM enables scientists to view AND manipulate nanoscale particles, atoms, and small molecules.'},
+  {topic:'L4: Nanotechnology', q:'Nanoimprint lithography generates nanoscale attributes by...', opts:['"Stamping" or "printing" them onto a surface','Laser carving of patterns','Chemical etching with acids','Electron beam writing'], ans:0, exp:'Nanoimprint lithography generates nanoscale attributes by stamping or printing them onto a surface.'},
+  // L5 — 16 questions
+  {topic:'L5: Gene Therapy', q:'What is gene therapy?', opts:['Medical technique using genes to treat/prevent diseases by replacing defective genes','Surgical removal of defective organs','Drug therapy targeting genetic disorders','Vaccination against genetic diseases'], ans:0, exp:'Gene therapy uses genes in treating or preventing diseases by replacing defective genes with healthy ones.'},
+  {topic:'L5: Gene Therapy', q:'Why must a gene be delivered using a vector?', opts:['A gene cannot be directly inserted into a human cell','Genes are too fragile to travel alone','Vectors make genes more effective','The human body rejects direct insertion surgically'], ans:0, exp:'A gene cannot be directly inserted into a human gene or cell; it needs a carrier or vector.'},
+  {topic:'L5: Gene Therapy', q:'What is somatic gene therapy?', opts:['Manipulation of genes in body cells; benefits patient but is not inherited','Modification of egg and sperm cells','Gene therapy that affects all cells','Therapy passed to next generation'], ans:0, exp:'Somatic gene therapy manipulates somatic (body) cells; helpful to patient but NOT inherited.'},
+  {topic:'L5: Gene Therapy', q:'What makes germ-line gene therapy different from somatic?', opts:['Changes ARE inherited by the next generation','It targets only blood cells','It uses a different vector type','It is less effective'], ans:0, exp:'Germ-line therapy modifies germ cells so changes ARE passed on (inherited) to the next generation.'},
+  {topic:'L5: Gene Therapy', q:'What are stem cells?', opts:['Mother cells that can become any cell type in the body','Only blood cells','Cells that only divide in embryos','Cells that cause cancer'], ans:0, exp:'Stem cells are "mother cells" with potential to become any type of cell in the body.'},
+  {topic:'L5: Gene Therapy', q:'Embryonic stem cells are derived from...', opts:['A 4–5 day old human embryo in the blastocyst phase','Adult bone marrow','Fetal tissue after birth','Umbilical cord blood only'], ans:0, exp:'Embryonic stem cells are derived from a 4- or 5-day-old embryo in the blastocyst phase.'},
+  {topic:'L5: Gene Therapy', q:'What are somatic stem cells?', opts:['Cells throughout the body after embryonic development, found in different tissue types','Only found in embryos','Cells that become blood only','Laboratory-created cells'], ans:0, exp:'Somatic stem cells exist throughout the body after embryonic development, found in different tissues.'},
+  {topic:'L5: Gene Therapy', q:'Which is a bioethical concern about gene therapy?', opts:['Will high costs make it only for the wealthy?','Is it painful?','Does it cause baldness?','Is it available in all countries?'], ans:0, exp:'One major bioethical concern is whether gene therapy\'s high cost will make it accessible only to the wealthy.'},
+  {topic:'L5: Gene Therapy', q:'Which approach to gene therapy involves inactivation?', opts:['Inactivating a mutated gene functioning improperly','Replacing mutated genes','Adding new genes','Removing chromosomes'], ans:0, exp:'One approach is to inactivate a mutated gene that is functioning improperly.'},
+  {topic:'L5: Gene Therapy', q:'Stem cells can become which type of body cells?', opts:['Blood, heart, bones, skin, muscles, brain','Only blood cells','Only nerve cells','Only muscle cells'], ans:0, exp:'Stem cells can become blood, heart, bones, skin, muscles, brain cells — among others.'},
+  {topic:'L5: Gene Therapy', q:'Who asked ethical questions about gene therapy referenced in the module?', opts:['Genetics Home Reference (2017)','WHO (2015)','CDC (2018)','FDA (2016)'], ans:0, exp:'The bioethical questions about gene therapy are cited from Genetics Home Reference, 2017.'},
+  {topic:'L5: Gene Therapy', q:'What ethical question does enhancement gene therapy raise?', opts:['Should gene therapy enhance traits like height, intelligence, or athletic ability?','Should gene therapy be free?','Who performs gene therapy?','Is gene therapy reversible?'], ans:0, exp:'A key ethical question: Should people use gene therapy to enhance basic human traits?'},
+  {topic:'L5: Gene Therapy', q:'Which approach to gene therapy introduces a NEW gene?', opts:['Introducing a new gene into the body to help fight a disease','Replacing a mutated gene','Inactivating a gene','Removing harmful genes'], ans:0, exp:'One approach is introducing a new gene into the body to help fight disease.'},
+  {topic:'L5: Gene Therapy', q:'What does it mean that stem cells can self-renew?', opts:['They can multiply while maintaining the potential to develop into other cell types','They reproduce sexually','They only create copies of themselves','They regenerate entire organs automatically'], ans:0, exp:'Self-renewal means stem cells multiply while keeping potential to develop into different cell types.'},
+  {topic:'L5: Gene Therapy', q:'Which of these is a type of vector used in gene therapy?', opts:['Adenovirus (adenovector)','Bacteria','Ribosomes','Platelets'], ans:0, exp:'Adenoviruses (shown as adenovectors in the module diagram) are examples of vectors in gene therapy.'},
+  {topic:'L5: Gene Therapy', q:'What social concern does gene therapy raise regarding societal acceptance?', opts:['Could widespread use make society less accepting of people who are different?','Would it cause social isolation of scientists?','Would it make doctors obsolete?','Would it reduce the need for schools?'], ans:0, exp:'A concern is whether widespread gene therapy would make society less accepting of people who are different.'},
+  // L6 — 16 questions
+  {topic:'L6: Climate Change', q:'What is climate change?', opts:['Statistically significant changes in climate over a continuous period','Day-to-day weather variations','Seasonal temperature shifts only','Short-term atmospheric changes'], ans:0, exp:'Climate change refers to statistically significant changes in climate over a continuous period of time.'},
+  {topic:'L6: Climate Change', q:'What is the Milankovitch theory?', opts:['Earth\'s orbital changes cause variations in solar energy reaching Earth','Volcanoes cause all climate change','Human activity is the only climate driver','Ocean currents control Earth\'s temperature'], ans:0, exp:'Milankovitch theory: cyclical variations in Earth-Sun geometry cause variations in solar energy.'},
+  {topic:'L6: Climate Change', q:'What is eccentricity in Milankovitch theory?', opts:['Describes the shape of Earth\'s orbit around the Sun','Tilt of Earth\'s axis','Wobble of Earth\'s rotational axis','Speed of Earth\'s rotation'], ans:0, exp:'Eccentricity describes the shape (circular vs. oval) of Earth\'s orbit around the Sun.'},
+  {topic:'L6: Climate Change', q:'What is obliquity?', opts:['Variation of tilt of Earth\'s axis from the orbital plane','Shape of Earth\'s orbit','Change in Earth\'s rotation speed','Position of Sun relative to Earth'], ans:0, exp:'Obliquity is the variation of the tilt of Earth\'s axis away from the orbital plane.'},
+  {topic:'L6: Climate Change', q:'What is precession?', opts:['Change in orientation of Earth\'s rotational axis (wobble)','Shape of Earth\'s orbit','Tilt of Earth\'s axis','Earth\'s distance from the Sun'], ans:0, exp:'Precession is the change in orientation (wobble) of Earth\'s rotational axis.'},
+  {topic:'L6: Climate Change', q:'What effect do volcanic eruptions near the equator have on climate?', opts:['More likely to cause global cooling due to wind patterns','More likely to cause global warming','No effect on temperature','Only affect local areas'], ans:0, exp:'Equatorial volcanoes are more likely to cause global cooling because of wind patterns.'},
+  {topic:'L6: Climate Change', q:'How do volcanic eruptions cause cooling?', opts:['Sulfate aerosols reach stratosphere and block solar radiation','Carbon dioxide traps heat','Ash blocks sunlight at ground level','Lava cools the land'], ans:0, exp:'Erupted sulfate aerosols reach the stratosphere and act as a reflective shield blocking solar radiation.'},
+  {topic:'L6: Climate Change', q:'What is the largest human contributor to climate change?', opts:['Burning fossil fuels releasing CO₂','Deforestation alone','Agricultural methane','Halocarbons'], ans:0, exp:'The largest known contribution to climate change comes from burning fossil fuels, releasing CO₂.'},
+  {topic:'L6: Climate Change', q:'What gas is released by deforestation?', opts:['Carbon dioxide (CO₂)','Methane (CH₄)','Nitrous oxide (N₂O)','Halocarbons'], ans:0, exp:'Deforestation releases carbon dioxide and also reduces its uptake by plants.'},
+  {topic:'L6: Climate Change', q:'What greenhouse gas is associated with agriculture and landfills?', opts:['Methane (CH₄)','Carbon dioxide (CO₂)','Nitrous oxide (N₂O)','Halocarbons'], ans:0, exp:'High methane emission is related to agriculture, natural gas distribution, and landfills.'},
+  {topic:'L6: Climate Change', q:'What did halocarbons cause?', opts:['An ozone hole over Antarctica','Global sea level rise','Ocean acidification','Glacial melting only'], ans:0, exp:'Halocarbons released by human activities destroy ozone in the stratosphere, causing the Antarctic ozone hole.'},
+  {topic:'L6: Climate Change', q:'Which is NOT listed as evidence of climate change?', opts:['Decrease in volcanic activity','Global temperature rise','Shrinking ice sheets','Ocean acidification'], ans:0, exp:'Decreased volcanic activity is not listed. Evidence includes rising temps, shrinking ice, and acidification.'},
+  {topic:'L6: Climate Change', q:'What effect does climate change have on food security?', opts:['Declining crop yields may leave hundreds of millions unable to produce/buy food','Food production increases globally','Only tropical regions are affected','Only developed countries face food issues'], ans:0, exp:'Climate change causes declining crop yields, especially in Africa, threatening food security for millions.'},
+  {topic:'L6: Climate Change', q:'Ocean acidification is caused by...', opts:['Ocean absorbing CO₂, lowering ocean pH','Rising ocean temperatures only','Plastic pollution in oceans','Overfishing disrupting pH balance'], ans:0, exp:'Ocean acidification occurs as oceans absorb CO₂, which lowers the pH of seawater.'},
+  {topic:'L6: Climate Change', q:'What is nitrous oxide (N₂O) associated with?', opts:['Fertilizer use and fossil fuel burning','Deforestation','Industrial cooling systems','Volcanic eruptions'], ans:0, exp:'High nitrous oxide is emitted by human activities such as fertilizer use and fossil fuel burning.'},
+  {topic:'L6: Climate Change', q:'How does climate change increase flood risks?', opts:['Increases flood risk in wet season while reducing dry-season water supplies','Only causes droughts','Increases rainfall uniformly worldwide','Reduces flooding through evaporation'], ans:0, exp:'Climate change increases flood risks in wet season and strongly reduces dry-season water supplies.'},
+];
+
+// ============================
+// QUIZ LOGIC
+// ============================
+let quizAnswered = 0;
+let quizCorrect = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizAnswered = 0;
+  quizCorrect = 0;
+  updateScoreDisplay();
+
+  quizData.forEach((q, idx) => {
+    const block = document.createElement('div');
+    block.className = 'quiz-q-block';
+    block.id = `qq-${idx}`;
+
+    const shuffled = q.opts.map((o,i)=>({text:o,isCorrect:i===q.ans}));
+    // Shuffle options
+    for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+
+    block.innerHTML = `<div class="q-num">Question ${idx+1} of 100</div>
+      <div class="q-topic">${q.topic}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">
+        ${shuffled.map((o,i)=>`<button class="q-opt" data-correct="${o.isCorrect}" onclick="answerQ(${idx}, this)">${String.fromCharCode(65+i)}. ${o.text}</button>`).join('')}
+      </div>
+      <div class="q-explanation" id="exp-${idx}">${q.exp}</div>`;
+    container.appendChild(block);
+  });
+}
+
+function answerQ(idx, btn) {
+  const block = document.getElementById(`qq-${idx}`);
+  if (block.classList.contains('answered-correct') || block.classList.contains('answered-wrong')) return;
+
+  const isCorrect = btn.dataset.correct === 'true';
+  const opts = block.querySelectorAll('.q-opt');
+  opts.forEach(o => {
+    o.disabled = true;
+    if (o.dataset.correct === 'true') o.classList.add('correct');
+  });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    block.classList.add('answered-correct');
+    quizCorrect++;
+  } else {
+    btn.classList.add('wrong');
+    block.classList.add('answered-wrong');
+  }
+
+  document.getElementById(`exp-${idx}`).style.display = 'block';
+  quizAnswered++;
+  updateScoreDisplay();
+
+  if (quizAnswered === 100) {
+    setTimeout(showQuizDone, 500);
+  }
+}
+
+function updateScoreDisplay() {
+  document.getElementById('live-score').innerHTML = `${quizCorrect} / ${quizAnswered}<span>Score</span>`;
+  const pct = quizAnswered > 0 ? Math.round((quizCorrect/quizAnswered)*100) : 0;
+  document.getElementById('live-pct').innerHTML = `${pct}%<span>Accuracy</span>`;
+  const prog = (quizAnswered/100)*100;
+  document.getElementById('quiz-progress').style.width = prog + '%';
+  document.getElementById('quiz-progress-text').textContent = `${quizAnswered} / 100 answered`;
+}
+
+function showQuizDone() {
+  const pct = Math.round((quizCorrect/100)*100);
+  document.getElementById('final-score-display').textContent = `${quizCorrect}/100`;
+  let msg = '';
+  if (pct >= 90) msg = '🏆 Outstanding! You mastered Module 3!';
+  else if (pct >= 80) msg = '🌟 Excellent! Great job!';
+  else if (pct >= 70) msg = '👍 Good work! Keep reviewing!';
+  else if (pct >= 60) msg = '📚 Keep studying — you\'re getting there!';
+  else msg = '💪 More review needed. Use the flashcards and lesson pages!';
+  document.getElementById('final-grade-msg').textContent = msg + ` (${pct}%)`;
+  document.getElementById('quiz-done-banner').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-done-banner').style.display = 'none';
+  buildQuiz();
+  window.scrollTo(0,0);
+}
+
+buildQuiz();
+
+// ============================
+// GAME LOGIC
+// ============================
+let gameDiff = 'easy';
+let gameScore = 0;
+let gameStreak = 0;
+let gameLives = 3;
+let gameQIdx = 0;
+let gameTotal = 20;
+let gameTimer = null;
+let gameTimeLeft = 15;
+let gameQuestions = [];
+
+function selectDiff(d, btn) {
+  gameDiff = d;
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function startGame() {
+  document.getElementById('game-start-screen').style.display='none';
+  document.getElementById('game-over-screen').style.display='none';
+  document.getElementById('game-play-screen').style.display='block';
+  gameScore=0; gameStreak=0; gameLives=3; gameQIdx=0;
+  // Pick 20 random questions filtered by difficulty
+  let pool = [...quizData];
+  if (gameDiff === 'hard') pool = pool.filter((_,i) => i%3===2);
+  else if (gameDiff === 'medium') pool = pool.filter((_,i) => i%2===0);
+  // Shuffle
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  gameQuestions = pool.slice(0,20);
+  updateGameDisplay();
+  nextGameQuestion();
+}
+
+function updateGameDisplay() {
+  document.getElementById('g-score').textContent = gameScore;
+  document.getElementById('g-streak').textContent = gameStreak + (gameStreak >= 3 ? '🔥':'');
+  const hearts = '❤️'.repeat(gameLives) + '🖤'.repeat(3-gameLives);
+  document.getElementById('g-lives').textContent = hearts;
+  document.getElementById('g-qnum').textContent = `${gameQIdx}/${gameTotal}`;
+}
+
+function nextGameQuestion() {
+  if (gameQIdx >= gameQuestions.length || gameLives <= 0) { endGame(); return; }
+  clearInterval(gameTimer);
+  const q = gameQuestions[gameQIdx];
+  document.getElementById('g-topic').textContent = q.topic;
+  document.getElementById('g-question').textContent = q.q;
+  const optsDiv = document.getElementById('g-opts');
+  optsDiv.innerHTML = '';
+  const shuffled = q.opts.map((o,i)=>({text:o,isCorrect:i===q.ans}));
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  shuffled.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'game-opt';
+    btn.textContent = o.text;
+    btn.onclick = () => handleGameAnswer(o.isCorrect, btn);
+    optsDiv.appendChild(btn);
+  });
+  gameTimeLeft = gameDiff === 'easy' ? 15 : gameDiff === 'medium' ? 10 : 7;
+  document.getElementById('timer-fill').style.width='100%';
+  const totalTime = gameTimeLeft;
+  gameTimer = setInterval(() => {
+    gameTimeLeft--;
+    document.getElementById('timer-fill').style.width = (gameTimeLeft/totalTime*100)+'%';
+    if(gameTimeLeft<=0){clearInterval(gameTimer);handleGameAnswer(false,null);}
+  },1000);
+}
+
+function handleGameAnswer(correct, btn) {
+  clearInterval(gameTimer);
+  const opts = document.querySelectorAll('.game-opt');
+  opts.forEach(o=>o.disabled=true);
+  const fb = document.getElementById('fb-msg');
+
+  if(correct){
+    btn && btn.classList.add('correct');
+    gameScore += gameDiff==='easy'?10:gameDiff==='medium'?15:20;
+    gameScore += gameStreak>=3?5:0;
+    gameStreak++;
+    fb.textContent = gameStreak>=3?`${gameStreak}x STREAK! 🔥`:'✓ CORRECT!';
+    fb.className='feedback-msg correct show';
+  } else {
+    if(btn) btn.classList.add('wrong');
+    // Show correct
+    opts.forEach(o=>{ if(o.textContent===gameQuestions[gameQIdx].opts[gameQuestions[gameQIdx].ans]) o.classList.add('correct'); });
+    gameLives--;
+    gameStreak=0;
+    fb.textContent='✗ WRONG!';
+    fb.className='feedback-msg wrong show';
+  }
+
+  gameQIdx++;
+  updateGameDisplay();
+  setTimeout(()=>{
+    fb.classList.remove('show');
+    nextGameQuestion();
+  },1200);
+}
+
+function endGame() {
+  document.getElementById('game-play-screen').style.display='none';
+  document.getElementById('game-over-screen').style.display='block';
+  document.getElementById('go-score').textContent=gameScore;
+  if(gameLives<=0){
+    document.getElementById('go-title').textContent='💀 Game Over!';
+    document.getElementById('go-msg').textContent=`You ran out of lives. Final score: ${gameScore} points.`;
+  } else {
+    document.getElementById('go-title').textContent='🎉 Battle Complete!';
+    const pct = Math.round((gameScore/(gameTotal*(gameDiff==='easy'?10:gameDiff==='medium'?15:20)))*100);
+    document.getElementById('go-msg').textContent=`Amazing run! Try the full 100-item quiz to test everything!`;
+  }
+}
+
+function resetGame() {
+  clearInterval(gameTimer);
+  document.getElementById('game-play-screen').style.display='none';
+  document.getElementById('game-over-screen').style.display='none';
+  document.getElementById('game-start-screen').style.display='block';
+}
+</script>
+</body>
+</html>
